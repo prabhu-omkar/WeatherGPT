@@ -1,41 +1,31 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/.env
+backend/data/*.db
+backend/data/*.db-*
+backend/eval/report.*
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
+# Node
+frontend/node_modules/
+frontend/.next/
+frontend/.next-*/
+frontend/.env.local
 
 # misc
-.DS_Store
-*.pem
+*.log
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+# static export
+frontend/out/
+frontend/preview/
+frontend/.npm-cache/
 
-# env files (can opt-in for committing if needed)
-.env*
+# secrets (the .env.example templates are fine to commit)
+.env
+.env.*
+!.env.example
 
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# local backups
+*.tar.gz
