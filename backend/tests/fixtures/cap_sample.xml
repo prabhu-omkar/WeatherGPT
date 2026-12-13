@@ -1,0 +1,42 @@
+<cap:alert xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
+<cap:identifier>IN-1793294058125010_10</cap:identifier>
+<cap:sender>Assam-SDMA</cap:sender>
+<cap:sent>2026-10-29T22:47:18+05:30</cap:sent>
+<cap:status>Actual</cap:status>
+<cap:msgType>Update</cap:msgType>
+<cap:scope>Public</cap:scope>
+<cap:restriction/>
+<cap:addresses/>
+<cap:note/>
+<cap:references>IMD-Guwahati,IN-1793294058125010_44,2026-10-29T22:43:52+05:30</cap:references>
+<cap:incidents/>
+<cap:info>
+<cap:language>en-IN</cap:language>
+<cap:category>Met</cap:category>
+<cap:event>Thunderstorm with Lightning</cap:event>
+<cap:urgency>Expected</cap:urgency>
+<cap:severity>Moderate</cap:severity>
+<cap:certainty>Possible</cap:certainty>
+<cap:audience>1</cap:audience>
+<cap:effective>2026-10-29T22:42:00+05:30</cap:effective>
+<cap:onset>2026-10-29T22:47:18+05:30</cap:onset>
+<cap:expires>2026-10-30T01:42:00+05:30</cap:expires>
+<cap:headline>IMD Guwahati has issued forecast for Thunderstorm with Lightning and light to moderate rain which is likely to occur at many places over Cachar in next 3 hours. Issued in Public Interest by ASDMA.</cap:headline>
+<cap:description/>
+<cap:instruction>Please follow SDMA guidelines.</cap:instruction>
+<cap:contact/>
+<cap:parameter>
+<cap:valueName>Polygon URL</cap:valueName>
+<cap:value>https://sachet.ndma.gov.in/cap_public_website/FetchPolygonXMLFile?identifier=1793294058125010</cap:value>
+</cap:parameter>
+<cap:area>
+<cap:areaDesc>Cachar district of Assam</cap:areaDesc>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>282</cap:value>
+</cap:geocode>
+<cap:altitude>0</cap:altitude>
+<cap:ceiling>0</cap:ceiling>
+</cap:area>
+</cap:info>
+</cap:alert>

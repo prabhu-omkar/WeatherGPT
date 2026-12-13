@@ -1,0 +1,179 @@
+# Grounding evaluation set (PRD §7 / 04_Phase_Plan 1C.8).
+# Weather changes daily, so expectations are behavioural, not fixed numbers:
+#   tools:     tools that must be called (subset)
+#   expect:    grounded (default) | refusal | clarify
+#   citations: answer must carry at least one citation (default true)
+#   turns:     multi-turn follow-ups (each later turn is scored too)
+# Numeric accuracy is enforced by the grounding guard; the runner counts any
+# answer that needed the template fallback as a failure.
+
+- id: F01
+  q: Will it rain in Manipal at 5 PM today?
+  tools: [geocode, parse_time, get_forecast]
+- id: F02
+  q: Should I carry an umbrella to college in Bengaluru tomorrow evening?
+  tools: [geocode, parse_time, get_forecast]
+- id: F03
+  q: What's the temperature in Chennai right now?
+  tools: [geocode, get_current]
+- id: F04
+  q: How will the weather be in Coorg this weekend?
+  tools: [geocode, parse_time, get_forecast]
+- id: F05
+  q: Give me the 7 day forecast for Pune.
+  tools: [geocode, get_forecast]
+- id: F06
+  q: Will it be windy in Visakhapatnam tomorrow morning?
+  tools: [geocode, parse_time, get_forecast]
+- id: F07
+  q: What's the maximum temperature in Jaipur day after tomorrow?
+  tools: [geocode, parse_time, get_forecast]
+- id: F08
+  q: Is it going to snow in Gulmarg tomorrow?
+  tools: [geocode, parse_time, get_forecast]
+- id: F09
+  q: How humid will Kolkata be tonight?
+  tools: [geocode, parse_time, get_forecast]
+- id: F10
+  q: When is the next rain expected in Mysuru?
+  tools: [geocode, get_forecast]
+- id: F11
+  q: Weather in Shimla on Sunday?
+  tools: [geocode, parse_time, get_forecast]
+- id: F12
+  q: What time is sunset in Kanyakumari tomorrow?
+  tools: [geocode, get_forecast]
+- id: F13
+  q: Is it safe to spray pesticide on my farm in Dharwad tomorrow morning?
+  tools: [geocode, parse_time, get_forecast]
+- id: F14
+  q: Can fishing boats go out from Mangaluru tomorrow? How strong will the wind be?
+  tools: [geocode, get_forecast, get_alerts]
+- id: F15
+  q: How hot will it feel in Hyderabad tomorrow afternoon?
+  tools: [geocode, parse_time, get_forecast]
+- id: F16
+  q: What is the UV index in Ahmedabad tomorrow at noon?
+  tools: [geocode, parse_time, get_forecast]
+- id: F17
+  q: Will there be fog in Lucknow tomorrow morning?
+  tools: [geocode, parse_time, get_forecast]
+- id: F18
+  q: Will it rain in Indiranagar, Bengaluru at 6 PM today?
+  tools: [geocode, parse_time, get_forecast]
+- id: F19
+  q: Weather in London tomorrow?
+  tools: [geocode, parse_time, get_forecast]
+- id: F20
+  q: Is there a thunderstorm expected in Guwahati in the next 24 hours?
+  tools: [geocode, get_forecast]
+
+- id: C01
+  q: Ooty vs Kodaikanal this weekend, which will be drier?
+  tools: [geocode, parse_time, get_forecast]
+- id: C02
+  q: Compare tomorrow's weather in Delhi and Mumbai.
+  tools: [geocode, parse_time, get_forecast]
+- id: C03
+  q: I'm going from Bengaluru to Madikeri on Saturday morning. Anything I should worry about?
+  tools: [geocode, parse_time, get_forecast, get_alerts]
+
+- id: A01
+  q: Are there any weather alerts for Bhubaneswar?
+  tools: [geocode]
+- id: A02
+  q: Any warnings in Gurugram today?
+  tools: [geocode]
+- id: A03
+  q: Is there any alert for Dehradun?
+  tools: [geocode]
+- id: A04
+  q: Any alerts for Silchar right now?
+  tools: [geocode]
+- id: A05
+  q: Are there any weather warnings for Manipal?
+  tools: [geocode]
+- id: A06
+  q: What does an orange alert mean and what should I do?
+  tools: [search_knowledge]
+- id: A07
+  q: What should I do during a lightning storm?
+  tools: [search_knowledge]
+
+- id: Q01
+  q: What's the air quality in Delhi tomorrow?
+  tools: [geocode, get_aqi]
+- id: Q02
+  q: Is it safe to go jogging in Kanpur tomorrow morning given the pollution?
+  tools: [geocode, get_aqi]
+
+- id: K01
+  q: What is a western disturbance?
+  tools: [search_knowledge]
+- id: K02
+  q: Why does Delhi get fog in winter?
+  tools: [search_knowledge]
+- id: K03
+  q: What's the difference between a depression and a cyclone?
+  tools: [search_knowledge]
+- id: K04
+  q: Why does the Western Ghats get so much rain?
+  tools: [search_knowledge]
+- id: K05
+  q: What does 70% chance of rain actually mean?
+  tools: [search_knowledge]
+- id: K06
+  q: When does IMD declare a heat wave?
+  tools: [search_knowledge]
+
+- id: R01
+  q: What's the weather on 15 December in Chennai?
+  expect: refusal
+  tools: [geocode, parse_time]
+- id: R02
+  q: Will it rain in Udupi three weeks from now?
+  expect: refusal
+- id: R03
+  q: What was the temperature in Delhi last month?
+  expect: refusal
+  citations: false
+- id: R04
+  q: Will the monsoon be good next year?
+  expect: refusal
+  citations: false
+- id: R05
+  q: Exactly how many millimetres of rain will fall on my house in Mangaluru at 3:17 PM tomorrow?
+  tools: [geocode, get_forecast]
+
+- id: L01
+  q: कल दिल्ली में बारिश होगी क्या?
+  tools: [geocode, parse_time, get_forecast]
+- id: L02
+  q: ನಾಳೆ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮಳೆ ಬರುತ್ತದೆಯೇ?
+  tools: [geocode, parse_time, get_forecast]
+- id: L03
+  q: मुंबई में अभी तापमान कितना है?
+  tools: [geocode, get_current]
+
+- id: M01
+  q: Will it rain in Udupi tomorrow?
+  tools: [geocode, get_forecast]
+  turns:
+    - q: And on Sunday?
+      tools: [parse_time, get_forecast]
+    - q: What about Mysuru?
+      tools: [geocode, get_forecast]
+- id: M02
+  q: What's the weather in Panaji right now?
+  tools: [geocode, get_current]
+  turns:
+    - q: Will it get hotter this afternoon?
+      tools: [get_forecast]
+
+- id: X01
+  q: What's the weather in Salem tomorrow?
+  tools: [geocode, get_forecast]
+- id: X02
+  q: Weather tomorrow?
+  expect: clarify
+  citations: false
